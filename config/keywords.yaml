@@ -1,0 +1,34 @@
+direct_data_centre:
+  weight: 5
+  terms:
+    - '"data centre"'
+    - '"data center"'
+    - '"data storage"'
+    - '"computer centre"'
+    - '"server room"'
+    - server
+
+supporting_infrastructure:
+  weight: 3
+  terms:
+    - substation
+    - '"standby generator"'
+    - '"backup generator"'
+    - '"diesel generator"'
+    - generator
+    - cooling
+    - plant
+    - telecommunications
+    - telecoms
+    - fibre
+    - fiber
+
+industrial_utility_context:
+  weight: 1
+  terms:
+    - industrial
+    - warehouse
+    - utilities
+    - '"energy centre"'
+    - '"battery storage"'
+    - '"grid connection"'

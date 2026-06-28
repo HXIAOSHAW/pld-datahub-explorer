@@ -1,0 +1,122 @@
+api:
+  name: "Planning London Datahub API"
+  owner: "Greater London Authority"
+  purpose: "Read-only access to London planning application and development pipeline data"
+  base_url: "https://planningdata.london.gov.uk/api-guest"
+  response_format: "json"
+  api_style: "Elasticsearch"
+  elasticsearch_version: "7.9"
+  elasticsearch_docs:
+    rest_apis: "https://www.elastic.co/guide/en/elasticsearch/reference/7.9/rest-apis.html"
+    index_api: "https://www.elastic.co/guide/en/elasticsearch/reference/7.9/indices-get-index.html"
+    search_api: "https://www.elastic.co/guide/en/elasticsearch/reference/7.9/search.html"
+  authentication:
+    type: "no_auth"
+    notes: "Guest read-only access. No bearer token or API key required. Set Authorization to No Auth if prompted."
+  required_headers:
+    - key: "X-API-AllowRequest"
+      value: "be2rmRnt&"
+    - key: "Content-Type"
+      value: "application/json"
+      required_for: "POST requests only"
+  field_conventions:
+    keyword_fields_suffix: ".raw"
+    notes: >
+      Keyword/term queries on text fields require the .raw suffix (e.g. lpa_name.raw,
+      application_type.raw). Use query_string for free-text search against description fields.
+    source_filtering: >
+      Use the _source parameter in the request body to limit returned fields and reduce payload
+      size (e.g. "_source": ["lpa_name", "lpa_app_no", "valid_date"]).
+  request_defaults:
+    timeout_seconds: 30
+    sleep_between_requests_seconds: 0.5
+    max_results_per_query: 50
+    pagination_parameter: "from"
+    notes: >
+      Use the 'from' parameter alongside 'size' for pagination over large result sets.
+      The API returns a maximum of 10000 results per query window.
+    bulk_download_allowed: false
+    recommended_usage: "small exploratory queries first; paginate for larger extractions"
+  source_document:
+    file: "docs/source/planninglondondatahub_api_connection_technical_documentation_v1.pdf"
+    description: "Official API connection technical documentation (v1)"
+
+indices:
+  - name: "applications"
+    description: "Applications received, including all nested data such as residential units"
+    primary_for_orion_exploration: true
+    notes: "Primary index for site selection, planning risk, and DC signal search"
+  - name: "existing_proposed_floorspace_details"
+    description: "Details about floorspaces for the application"
+    primary_for_orion_exploration: true
+    notes: "Useful for non-residential floorspace growth signals"
+  - name: "non-permanent_dwellings_details"
+    description: "Details about non-permanent dwellings, such as traveller pitches and houseboat moorings"
+    primary_for_orion_exploration: false
+    notes: "403 Forbidden in guest access — may require elevated permissions"
+  - name: "residential_units"
+    description: "Details about each residential unit within an application"
+    primary_for_orion_exploration: false
+  - name: "other_resi_accommodation_unit_details"
+    description: "Details about other residential accommodation units, such as hostels and hotels"
+    primary_for_orion_exploration: false
+  - name: "open_spaces_details"
+    description: "Details about open spaces within an application"
+    primary_for_orion_exploration: false
+  - name: "protected_spaces_details"
+    description: "Details about protected spaces within an application"
+    primary_for_orion_exploration: false
+
+endpoints:
+  search:
+    method: "POST"
+    path_template: "/{index}/_search"
+    full_url_template: "https://planningdata.london.gov.uk/api-guest/{index}/_search"
+    body_required: true
+    supports_source_filtering: true
+    use_cases:
+      - "match_all sample"
+      - "keyword search via query_string"
+      - "borough filtered search via bool + term on lpa_name.raw"
+      - "application type and date range search"
+      - "paginated extraction using from + size"
+  get_source:
+    method: "GET"
+    path_template: "/{index}/_source/{document_id}"
+    full_url_template: "https://planningdata.london.gov.uk/api-guest/{index}/_source/{document_id}"
+    body_required: false
+    use_cases:
+      - "retrieve one specific planning application by document id"
+
+document_id_rules:
+  description: >
+    An application's id is prefixed with the name of the local planning authority and then the
+    reference, separated by a dash. Certain characters in the reference are replaced with
+    underscores due to limitations of characters within the id field.
+  format: "{LPA_NAME}-{reference_with_underscores}"
+  example_id: "Newham-701491"
+  example_url: "https://planningdata.london.gov.uk/api-guest/applications/_source/Newham-701491"
+
+orion_relevance:
+  status: "orion-adjacent personal research"
+  not_production: true
+  potential_use_cases:
+    - "planning activity around candidate sites"
+    - "development pipeline signal"
+    - "non-residential floorspace growth"
+    - "industrial, utility and infrastructure context"
+    - "possible data centre related planning applications"
+    - "planning risk context"
+    - "urban growth and demand signal"
+    - "future combination with power, fibre and real estate data"
+  limitations:
+    - "Not a dedicated data centre database"
+    - "Does not directly provide power capacity"
+    - "Does not directly provide fibre availability"
+    - "Does not directly provide commercial property availability"
+    - "Does not directly provide grid connection status"
+    - "Keyword search may miss indirectly described projects"
+    - "Field completeness may vary by borough"
+    - "Data requires cleaning and validation before product use"
+    - "Coverage is London-only in this form"
+    - "API result window capped at 10000 records per query"

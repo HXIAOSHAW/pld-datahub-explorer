@@ -1,0 +1,13 @@
+{
+  "total_validated_records": 693,
+  "total_clusters": 472,
+  "coordinate_ready_clusters": 407,
+  "null_coordinate_records_excluded": 0,
+  "high_confidence_clusters": 70,
+  "medium_confidence_clusters": 16,
+  "confirmed_data_centre_records": 116,
+  "likely_data_centre_records": 3,
+  "candidate_count": 3,
+  "data_source_name": "Planning London Datahub (PLD)",
+  "last_generated_at": "2026-05-27T23:31:18Z"
+}

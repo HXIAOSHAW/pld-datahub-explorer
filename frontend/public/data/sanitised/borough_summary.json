@@ -1,0 +1,254 @@
+[
+  {
+    "borough": "Islington",
+    "unique_records": 51,
+    "confirmed_data_centre_count": 1,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 2,
+    "supporting_power_or_cooling": 18,
+    "telecoms_or_fibre_count": 4
+  },
+  {
+    "borough": "Hillingdon",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 31,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 43,
+    "supporting_power_or_cooling": 15,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Tower Hamlets",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 21,
+    "likely_data_centre_count": 2,
+    "high_confidence_count": 25,
+    "supporting_power_or_cooling": 11,
+    "telecoms_or_fibre_count": 8
+  },
+  {
+    "borough": "Ealing",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 22,
+    "likely_data_centre_count": 1,
+    "high_confidence_count": 26,
+    "supporting_power_or_cooling": 8,
+    "telecoms_or_fibre_count": 2
+  },
+  {
+    "borough": "Brent",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 13,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 14,
+    "supporting_power_or_cooling": 3,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Hounslow",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 8,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 11,
+    "supporting_power_or_cooling": 18,
+    "telecoms_or_fibre_count": 8
+  },
+  {
+    "borough": "Newham",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 4,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 9,
+    "supporting_power_or_cooling": 7,
+    "telecoms_or_fibre_count": 31
+  },
+  {
+    "borough": "Enfield",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 3,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 8,
+    "supporting_power_or_cooling": 5,
+    "telecoms_or_fibre_count": 6
+  },
+  {
+    "borough": "Greenwich",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 2,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 21,
+    "supporting_power_or_cooling": 20,
+    "telecoms_or_fibre_count": 22
+  },
+  {
+    "borough": "Barking & Dagenham",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 1,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 7,
+    "supporting_power_or_cooling": 7,
+    "telecoms_or_fibre_count": 4
+  },
+  {
+    "borough": "Camden",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 1,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 10,
+    "supporting_power_or_cooling": 9,
+    "telecoms_or_fibre_count": 7
+  },
+  {
+    "borough": "City of London",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 3,
+    "supporting_power_or_cooling": 4,
+    "telecoms_or_fibre_count": 1
+  },
+  {
+    "borough": "Southwark",
+    "unique_records": 50,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 7,
+    "supporting_power_or_cooling": 9,
+    "telecoms_or_fibre_count": 3
+  },
+  {
+    "borough": "Havering",
+    "unique_records": 11,
+    "confirmed_data_centre_count": 5,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 6,
+    "supporting_power_or_cooling": 1,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Westminster",
+    "unique_records": 7,
+    "confirmed_data_centre_count": 1,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 1,
+    "supporting_power_or_cooling": 5,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Barnet",
+    "unique_records": 4,
+    "confirmed_data_centre_count": 1,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 2,
+    "supporting_power_or_cooling": 2,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Merton",
+    "unique_records": 3,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 1,
+    "supporting_power_or_cooling": 1,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "OPDC",
+    "unique_records": 2,
+    "confirmed_data_centre_count": 1,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 1,
+    "supporting_power_or_cooling": 1,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Hackney",
+    "unique_records": 2,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 0,
+    "supporting_power_or_cooling": 2,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Croydon",
+    "unique_records": 2,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 0,
+    "supporting_power_or_cooling": 1,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "LLDC",
+    "unique_records": 2,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 1,
+    "supporting_power_or_cooling": 2,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Sutton",
+    "unique_records": 2,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 1,
+    "supporting_power_or_cooling": 0,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Bexley",
+    "unique_records": 2,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 0,
+    "supporting_power_or_cooling": 0,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Lewisham",
+    "unique_records": 1,
+    "confirmed_data_centre_count": 1,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 1,
+    "supporting_power_or_cooling": 0,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Kensington & Chelsea",
+    "unique_records": 1,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 0,
+    "supporting_power_or_cooling": 0,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Kingston",
+    "unique_records": 1,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 0,
+    "supporting_power_or_cooling": 0,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Lambeth",
+    "unique_records": 1,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 1,
+    "supporting_power_or_cooling": 0,
+    "telecoms_or_fibre_count": 0
+  },
+  {
+    "borough": "Bromley",
+    "unique_records": 1,
+    "confirmed_data_centre_count": 0,
+    "likely_data_centre_count": 0,
+    "high_confidence_count": 0,
+    "supporting_power_or_cooling": 1,
+    "telecoms_or_fibre_count": 0
+  }
+]

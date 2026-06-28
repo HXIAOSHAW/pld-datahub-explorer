@@ -1,0 +1,4 @@
+candidate_id,candidate_name,postcode,latitude,longitude,notes
+TEST_001,Hillingdon West London corridor,,51.5000,-0.4200,Test coordinate near West London data centre corridor (Bulls Bridge / Hayes area)
+TEST_002,East London Docklands corridor,,51.5150,0.0500,Test coordinate for East London / Docklands industrial corridor
+TEST_003,Central London baseline,,51.5155,-0.0922,Test coordinate for City of London area baseline comparison

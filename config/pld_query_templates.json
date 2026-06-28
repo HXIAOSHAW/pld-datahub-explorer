@@ -1,0 +1,166 @@
+{
+  "api_name": "Planning London Datahub API",
+  "base_url": "https://planningdata.london.gov.uk/api-guest",
+  "required_headers": {
+    "X-API-AllowRequest": "be2rmRnt&",
+    "Content-Type": "application/json"
+  },
+  "notes": {
+    "keyword_fields": "Term queries on text fields require the .raw suffix (e.g. lpa_name.raw, application_type.raw).",
+    "source_filtering": "Add _source as a list of field names to reduce response payload.",
+    "pagination": "Use 'from' and 'size' together to paginate. Max window is 10000.",
+    "placeholders": "Values in {curly_braces} are placeholders to be substituted at runtime."
+  },
+  "templates": {
+    "match_all_sample": {
+      "method": "POST",
+      "endpoint": "/{index}/_search",
+      "description": "Retrieve a small sample from any index",
+      "body": {
+        "size": 1,
+        "query": {
+          "match_all": {}
+        }
+      }
+    },
+    "sample_applications": {
+      "method": "POST",
+      "endpoint": "/applications/_search",
+      "description": "Retrieve a small sample of planning applications",
+      "body": {
+        "size": 20,
+        "query": {
+          "match_all": {}
+        }
+      }
+    },
+    "get_specific_application": {
+      "method": "GET",
+      "endpoint": "/applications/_source/{application_id}",
+      "description": "Retrieve one specific application by document id. No request body required.",
+      "example_application_id": "Newham-701491",
+      "example_url": "https://planningdata.london.gov.uk/api-guest/applications/_source/Newham-701491"
+    },
+    "search_data_centre_terms": {
+      "method": "POST",
+      "endpoint": "/applications/_search",
+      "description": "Search for data centre related planning records using direct terminology",
+      "body": {
+        "size": 50,
+        "query": {
+          "query_string": {
+            "query": "\"data centre\" OR \"data center\" OR \"data storage\" OR \"computer centre\" OR \"server room\" OR server"
+          }
+        }
+      }
+    },
+    "search_infrastructure_terms": {
+      "method": "POST",
+      "endpoint": "/applications/_search",
+      "description": "Search for supporting infrastructure planning records",
+      "body": {
+        "size": 50,
+        "query": {
+          "query_string": {
+            "query": "substation OR \"standby generator\" OR \"backup generator\" OR \"diesel generator\" OR generator OR cooling OR plant OR telecommunications OR telecoms OR fibre OR fiber"
+          }
+        }
+      }
+    },
+    "search_industrial_utility_terms": {
+      "method": "POST",
+      "endpoint": "/applications/_search",
+      "description": "Search for industrial and utility context planning records",
+      "body": {
+        "size": 50,
+        "query": {
+          "query_string": {
+            "query": "industrial OR warehouse OR utilities OR \"energy centre\" OR \"battery storage\" OR \"grid connection\""
+          }
+        }
+      }
+    },
+    "borough_keyword_search": {
+      "method": "POST",
+      "endpoint": "/applications/_search",
+      "description": "Search for keywords within a specific London planning authority. Replace {borough_name} with the LPA name exactly as it appears in the data (e.g. Ealing, Newham, Hillingdon).",
+      "body": {
+        "size": 50,
+        "query": {
+          "bool": {
+            "must": [
+              {
+                "query_string": {
+                  "query": "\"data centre\" OR \"data center\" OR substation OR generator OR cooling OR telecommunications OR industrial OR warehouse"
+                }
+              }
+            ],
+            "filter": [
+              {
+                "bool": {
+                  "should": [
+                    {"term": {"lpa_name.raw": "{borough_name}"}},
+                    {"term": {"lpa_name.keyword": "{borough_name}"}},
+                    {"match": {"lpa_name": "{borough_name}"}}
+                  ],
+                  "minimum_should_match": 1
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lpa_application_type_valid_date_search": {
+      "method": "POST",
+      "endpoint": "/applications/_search",
+      "description": "Search by local planning authority, application type, and valid date. Returns selected fields only via _source filtering. Replace lpa_name.raw value and gte date as needed.",
+      "body": {
+        "query": {
+          "bool": {
+            "must": [
+              {
+                "term": {
+                  "lpa_name.raw": "Lambeth"
+                }
+              },
+              {
+                "term": {
+                  "application_type.raw": "All Other"
+                }
+              },
+              {
+                "range": {
+                  "valid_date": {
+                    "gte": "01/01/2021"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "_source": [
+          "lpa_name",
+          "lpa_app_no",
+          "last_updated",
+          "valid_date",
+          "decision_date",
+          "id",
+          "application_type"
+        ]
+      }
+    },
+    "paginated_search": {
+      "method": "POST",
+      "endpoint": "/applications/_search",
+      "description": "Paginated search. Increment 'from' by 'size' on each request to walk through results. Max window is 10000.",
+      "body": {
+        "from": 0,
+        "size": 50,
+        "query": {
+          "match_all": {}
+        }
+      }
+    }
+  }
+}
